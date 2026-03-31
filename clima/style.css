@@ -1,0 +1,380 @@
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0b0f2e;
+    --bg-card: #151a3a;
+    --bg-card-alt: #1c2245;
+    --accent: #4f6ef7;
+    --accent-hover: #3a57e8;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a8cc;
+    --border: rgba(255,255,255,0.07);
+    --radius: 14px;
+    --font: 'Arial';
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* ===== HEADER ===== */
+#header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background-color: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+}
+
+#header h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+}
+
+#header p {
+    font-size: 0.78rem;
+    background: var(--bg-card-alt);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+/* ===== TÍTULO ===== */
+#section-titulo {
+    text-align: center;
+    padding: 28px 20px 8px;
+}
+
+#section-titulo h1 {
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+
+
+#section-pesquisa {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 20px;
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+#section-pesquisa input {
+    display: flex;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    color: var(--text-primary); 
+    font-size: 0.95rem;
+    outline: none; 
+    width: 100%;
+}
+
+
+#section-pesquisa {
+    position: relative;
+}
+
+#section-pesquisa input::placeholder {
+    color: var(--text-secondary);
+}
+
+#section-pesquisa button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 13px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    width: 100%;
+}
+
+/* ===== LAYOUT PRINCIPAL (mobile: coluna) ===== */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 20px 32px;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ===== IMAGEM / CARD PRINCIPAL ===== */
+#section-imagem {
+    background: linear-gradient(135deg, #3a4fd4 0%, #5b7cf7 50%, #7f5af0 100%);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+#section-imagem::before {
+    content: "";
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(255,200,50,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+#section-imagem .city-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+}
+
+#section-imagem .city-date {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+#section-imagem .temp-main {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+}
+
+#section-imagem .weather-icon {
+    font-size: 3rem;
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    z-index: 1;
+}
+
+/* Bolinhas decorativas */
+#section-imagem::after {
+    content: "· · ·";
+    position: absolute;
+    top: 18px;
+    left: 24px;
+    font-size: 1.4rem;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: 6px;
+}
+
+/* ===== DADOS (feels like, humidity…) ===== */
+#section-dados {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+#section-dados div {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#section-dados h5 {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+#section-dados h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ===== SEMANAL ===== */
+#section-semanal {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+#section-semanal div {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+#section-semanal div p:first-child {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+#section-semanal div p:last-child {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ícone clima cada dia */
+#section-semanal div::before {
+    
+    font-size: 1.4rem;
+}
+
+/* ===== HOURLY ===== */
+#section-dia {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+#section-dia h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+}
+
+#section-dia > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+}
+
+#section-dia > div:last-child {
+    border-bottom: none;
+}
+
+#section-dia > div::before {
+    
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+#section-dia > div p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    flex: 1;
+}
+
+/* ===== DAILY LABEL ===== */
+.daily-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 0 0 8px;
+}
+
+/* ===== RESPONSIVO: Tablet ===== */
+@media (min-width: 540px) {
+    #section-pesquisa {
+        flex-direction: row;
+    }
+
+    #section-pesquisa nav {
+        flex: 1;
+    }
+
+    #section-pesquisa button {
+        width: auto;
+        padding: 13px 28px;
+    }
+
+    #section-semanal {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ===== RESPONSIVO: Desktop ===== */
+@media (min-width: 860px) {
+    .main-content {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        grid-template-rows: auto auto auto;
+        gap: 20px;
+        align-items: start;
+    }
+
+    .main-content {
+        grid-template-rows: auto auto auto auto;
+    }
+
+    #section-imagem {
+        grid-column: 1;
+        grid-row: 1;
+        min-height: 220px;
+    }
+
+    #section-dados {
+        grid-column: 1;
+        grid-row: 2;
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .daily-label {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    #section-semanal {
+        grid-column: 1;
+        grid-row: 4;
+        grid-template-columns: repeat(7, 1fr);
+    }
+
+    #section-dia {
+        grid-column: 2;
+        grid-row: 1 / 5;
+    }
+}
